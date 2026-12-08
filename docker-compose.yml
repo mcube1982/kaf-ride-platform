@@ -1,0 +1,26 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: kaf-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kaf_db
+      POSTGRES_USER: kaf_user
+      POSTGRES_PASSWORD: kaf_secure_password_change_me
+    ports:
+      - '5432:5432'
+    volumes:
+      - kaf_pgdata:/var/lib/postgresql/data
+      - ./backend/src/db/schema.postgres.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+  redis:
+    image: redis:7-alpine
+    container_name: kaf-redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+
+volumes:
+  kaf_pgdata:

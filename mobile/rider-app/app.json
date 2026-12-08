@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "KAF Rider",
+    "slug": "kaf-rider",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0F172A"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.kaf.rider",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "KAF Rider uses your GPS to match you with nearby Accra passengers and share live location during trips.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "KAF Rider streams GPS while you are online for safety and live tracking.",
+        "NSCameraUsageDescription": "KAF Rider uses your camera to photograph your Ghana Card, DVLA rider license, and motorbike for verification."
+      }
+    },
+    "android": {
+      "package": "com.kaf.rider",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#F59E0B"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

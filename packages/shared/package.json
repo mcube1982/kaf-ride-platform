@@ -1,0 +1,23 @@
+{
+  "name": "@kaf/shared",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types, Accra landmarks, Ghana phone helpers, and GHS fare calculator for KAF",
+  "main": "dist/index.js",
+  "module": "dist-esm/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist-esm/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.esm.json",
+    "clean": "node -e \"const fs=require('fs'); fs.rmSync('dist',{recursive:true,force:true}); fs.rmSync('dist-esm',{recursive:true,force:true});\""
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "kaf-ride-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KAF — Motorbike Transportation & Parcel Delivery Platform (Accra, Ghana & Global Expansion)",
+  "scripts": {
+    "build:shared": "npm --prefix packages/shared run build",
+    "dev:backend": "npm --prefix backend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "test:backend": "npm --prefix backend test",
+    "dev:admin": "npm --prefix admin-dashboard run dev",
+    "build:admin": "npm --prefix admin-dashboard run build",
+    "dev:passenger": "npm --prefix mobile/passenger-app run web",
+    "dev:passenger:mobile": "npm --prefix mobile/passenger-app run start",
+    "dev:rider": "npm --prefix mobile/rider-app run web",
+    "dev:rider:mobile": "npm --prefix mobile/rider-app run start"
+  }
+}
