@@ -8,11 +8,16 @@ function defaultApiUrl(): string {
   if (Platform.OS === 'web' && typeof window !== 'undefined') {
     const saved = window.localStorage.getItem(STORAGE_KEY_URL);
     if (saved) return saved;
+  }
+  if (process.env.EXPO_PUBLIC_API_URL) {
+    return process.env.EXPO_PUBLIC_API_URL;
+  }
+  if (Platform.OS === 'web' && typeof window !== 'undefined') {
     if (window.location.hostname && window.location.hostname !== 'localhost') {
       return `http://${window.location.hostname}:4000`;
     }
   }
-  return process.env.EXPO_PUBLIC_API_URL || 'http://localhost:4000';
+  return 'http://localhost:4000';
 }
 
 let apiUrl = defaultApiUrl();

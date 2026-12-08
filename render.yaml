@@ -1,5 +1,6 @@
-# KAF One-Click Cloud Deployment Blueprint for Render.com
-# Push this repo to GitHub -> New -> Blueprint -> Select Repo -> Apply!
+# KAF One-Click 24/7 Cloud Deployment Blueprint for Render.com
+# Deploys PostgreSQL + Backend API + Admin Dashboard + Passenger Web App + Rider Web App!
+# Push this repo to GitHub -> Render Dashboard -> New + -> Blueprint -> Select Repo -> Apply
 
 databases:
   - name: kaf-postgres-db
@@ -43,6 +44,38 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_URL
+        fromService:
+          type: web
+          name: kaf-backend-api
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: kaf-passenger-web
+    runtime: static
+    buildCommand: npm --prefix packages/shared install && npm --prefix packages/shared run build && npm --prefix mobile/passenger-app install --legacy-peer-deps && cd mobile/passenger-app && EXPO_NO_TELEMETRY=1 EXPO_NO_METRO_WORKSPACE_ROOT=1 npx expo export --platform web --output-dir dist
+    staticPublishPath: ./mobile/passenger-app/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: EXPO_PUBLIC_API_URL
+        fromService:
+          type: web
+          name: kaf-backend-api
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: kaf-rider-web
+    runtime: static
+    buildCommand: npm --prefix packages/shared install && npm --prefix packages/shared run build && npm --prefix mobile/rider-app install --legacy-peer-deps && cd mobile/rider-app && EXPO_NO_TELEMETRY=1 EXPO_NO_METRO_WORKSPACE_ROOT=1 npx expo export --platform web --output-dir dist
+    staticPublishPath: ./mobile/rider-app/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: EXPO_PUBLIC_API_URL
         fromService:
           type: web
           name: kaf-backend-api
